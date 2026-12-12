@@ -7,8 +7,8 @@
       {%- endfor -%}
     </nav>
     <a href="{{ routes.root_url }}" class="wordmark" aria-label="{{ shop.name }} home">
-      {%- if section.settings.logo != blank -%}
-        {{ section.settings.logo | image_url: width: 600 | image_tag: alt: shop.name, widths: '200, 400, 600' }}
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: width: 600 | image_tag: alt: shop.name, widths: '200, 400, 600', style: 'max-height: var(--logo-h)' }}
       {%- else -%}
         {{ shop.name }}
       {%- endif -%}
@@ -35,8 +35,7 @@
   "name": "Header",
   "class": "header-wrapper",
   "settings": [
-    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Leave empty to show the store name as a serif wordmark" },
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
   ]
 }
 {% endschema %}

@@ -1,18 +1,21 @@
 {%- comment -%}
-  A picture slot. Shows the image when there is one, otherwise a labelled dark placeholder.
-  Accepts: image, label, ratio ('45', '34', '11' or blank), class, sizes, top (bool), eager (bool)
+  A picture slot. Shows the uploaded image; if there is none, the demo image URL (url); otherwise a labelled dark placeholder.
+  Accepts: image, url, label, ratio ('45', '34', '11', '169' or blank), class, sizes, top (bool), eager (bool), position
 {%- endcomment -%}
+{%- liquid
+  assign sz = sizes | default: '(min-width: 860px) 50vw, 100vw'
+  if eager
+    assign loading = 'eager'
+  else
+    assign loading = 'lazy'
+  endif
+-%}
 <div class="slot{% if ratio != blank %} ratio-{{ ratio }}{% endif %}{% if top %} slot--top{% endif %}{% if class %} {{ class }}{% endif %}">
   {%- if image != blank -%}
-    {%- liquid
-      assign sz = sizes | default: '(min-width: 860px) 50vw, 100vw'
-      if eager
-        assign loading = 'eager'
-      else
-        assign loading = 'lazy'
-      endif
-    -%}
-    {{ image | image_url: width: 2400 | image_tag: widths: '360, 540, 720, 960, 1200, 1600, 2000, 2400', sizes: sz, loading: loading, alt: image.alt | default: label }}
+    {{ image | image_url: width: 2400 | image_tag: widths: '360, 540, 720, 960, 1200, 1600, 2000, 2400', sizes: sz, loading: loading, alt: image.alt | default: label, style: position }}
+  {%- elsif url != blank -%}
+    {%- assign base = url | split: '?' | first -%}
+    <img src="{{ base }}?w=1600&q=80&auto=format&fit=crop" srcset="{{ base }}?w=600&q=80&auto=format 600w, {{ base }}?w=1000&q=80&auto=format 1000w, {{ base }}?w=1600&q=80&auto=format 1600w, {{ base }}?w=2400&q=80&auto=format 2400w" sizes="{{ sz }}" loading="{{ loading }}" width="1600" height="2000" alt="{{ label | escape }}"{% if position %} style="{{ position }}"{% endif %}>
   {%- else -%}
     <span class="slot__label">{{ label }}</span>
   {%- endif -%}

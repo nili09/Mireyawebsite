@@ -1,7 +1,7 @@
 <footer class="footer">
   <div class="footer__cols">
     <div class="footer__news">
-      <p class="wordmark">{{ shop.name }}</p>
+      <p class="wordmark">{%- if settings.logo_light != blank -%}{{ settings.logo_light | image_url: width: 600 | image_tag: alt: shop.name, style: 'max-height: 40px' }}{%- elsif settings.logo != blank -%}{{ settings.logo | image_url: width: 600 | image_tag: alt: shop.name, style: 'max-height: 40px' }}{%- else -%}{{ shop.name }}{%- endif -%}</p>
       {%- form 'customer', class: 'footer__form' -%}
         <input type="hidden" name="contact[tags]" value="newsletter">
         <label for="NewsletterEmail">{{ section.settings.newsletter_text }}</label>

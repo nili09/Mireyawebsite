@@ -1,0 +1,44 @@
+<section class="section{% if section.settings.ruled %} section--ruled{% endif %}" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: 160px">
+  <div class="book">
+    <div class="book__aside">
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      {%- if section.settings.as_page_title -%}<h1 class="h1">{{ section.settings.heading }}</h1>{%- else -%}<h2 class="h1" style="font-size: clamp(36px, 3.9vw, 56px)">{{ section.settings.heading }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="body-muted">{{ section.settings.text }}</div>{%- endif -%}
+      <dl>
+        <div><dt>Showroom</dt><dd>{{ section.settings.address }}</dd></div>
+        <div><dt>Hours</dt><dd>{{ section.settings.hours }}</dd></div>
+        <div><dt>WhatsApp</dt><dd>{% if settings.whatsapp_number != blank %}<a href="{% render 'whatsapp-link' %}" style="color: inherit" target="_blank" rel="noopener">{{ settings.whatsapp_number }}</a>{% else %}[NUMBER]{% endif %}</dd></div>
+        {%- if section.settings.email != blank -%}<div><dt>Email</dt><dd><a href="mailto:{{ section.settings.email }}" style="color: inherit">{{ section.settings.email }}</a></dd></div>{%- endif -%}
+      </dl>
+    </div>
+    {%- form 'contact', class: 'book__form' -%}
+      {%- if form.posted_successfully? -%}<p class="field--full form-msg" role="status">Thank you for writing to us. We'll reply within one working day.</p>{%- endif -%}
+      {%- if form.errors -%}<div class="field--full form-msg">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="field"><label for="c-name">Name</label><input id="c-name" name="contact[name]" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="c-email">Email</label><input id="c-email" name="contact[email]" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="c-phone">Phone (optional)</label><input id="c-phone" name="contact[phone]" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="c-topic">Topic</label>
+        <select id="c-topic" name="contact[Topic]"><option>An order</option><option>A product</option><option>Bespoke or bridal</option><option>Press or collaboration</option><option>Something else</option></select>
+      </div>
+      <div class="field field--full"><label for="c-msg">Message</label><textarea id="c-msg" name="contact[body]" required></textarea></div>
+      <div class="field--full"><button type="submit" class="btn btn--solid" style="min-width: 260px">Send message</button></div>
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Client care" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Contact us" },
+    { "type": "checkbox", "id": "as_page_title", "label": "Use as page title", "default": true },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>For orders, sizing or anything else, write to us here or message us on WhatsApp.</p>" },
+    { "type": "text", "id": "address", "label": "Showroom address", "default": "[SHOWROOM ADDRESS], Mumbai" },
+    { "type": "text", "id": "hours", "label": "Hours", "default": "[DAYS AND HOURS]" },
+    { "type": "text", "id": "email", "label": "Email" },
+    { "type": "checkbox", "id": "ruled", "label": "Divider line above", "default": false },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 200, "step": 20, "unit": "px", "default": 120 }
+  ],
+  "presets": [{ "name": "Contact form" }]
+}
+{% endschema %}

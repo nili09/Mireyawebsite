@@ -1,6 +1,6 @@
 # Mireya Sanya — Shopify theme (demo v0.1)
 
-A custom Online Store 2.0 Shopify theme for Mireya Sanya, a Mumbai couture and occasion-wear label. Dark editorial look, built from the approved mockup. All photos and many details are placeholders until the brand sends real content.
+A custom Online Store 2.0 Shopify theme for Mireya Sanya, a Mumbai couture and occasion-wear label. Dark editorial look in the Newsreader typeface, built from the approved mockup. Photos are royalty-free Unsplash stand-ins, and many details are placeholders until the brand sends real content.
 
 - **Ready-to-wear** pieces show a price, a size picker (XS–XXL) and a **Custom measurements** option that adds a note to the order.
 - **Couture / bridal** pieces (tag `price-on-request`) show "Price on request" and send people to the appointment page or WhatsApp instead of the cart.
@@ -14,12 +14,13 @@ A custom Online Store 2.0 Shopify theme for Mireya Sanya, a Mumbai couture and o
 ```
 layout/      theme.liquid, password.liquid
 sections/    header, footer, hero, intro, tiles, featured collection, image-with-text,
-             call to action, steps, booking form, and the main-* page sections
+             call to action, steps, booking form, rich text, FAQ, size chart, contact form,
+             and the main-* page sections
 snippets/    product-card, media-slot (image or labelled placeholder), icon, whatsapp-link, meta-tags
 templates/   JSON templates (index, collection, product, page, page.bespoke, cart, search …)
 assets/      theme.css, theme.js
 config/      settings_schema.json (brand colour, WhatsApp number, Instagram)
-setup/       products.csv — 8 sample products to import
+setup/       products.csv — 14 demo products with photos to import
 preview/     static HTML demo (not part of the theme)
 ```
 
@@ -42,19 +43,37 @@ shopify theme push --store your-store.myshopify.com --unpublished   # opens a br
 shopify theme dev  --store your-store.myshopify.com                 # live local preview
 ```
 
-### Set up the store content (about 15 minutes)
+### Set up the store content
 
-1. **Products:** Admin → Products → Import → upload `setup/products.csv`. The two couture pieces have price 0 and the tag `price-on-request`, so the theme hides the price and cart button.
-2. **Collections:** Admin → Products → Collections → Create three *automated* collections:
-   - "New in" (handle `new-in`): product tag is equal to `new-in`
-   - "Ready to wear" (handle `ready-to-wear`): product tag is equal to `ready-to-wear`
-   - "Couture" (handle `couture`): product tag is equal to `couture`
-3. **Bespoke page:** Admin → Online Store → Pages → Add page, title "Bespoke", and set **Theme template** to `bespoke`. Its URL must be `/pages/bespoke`.
-4. **Menus:** Online Store → Navigation.
-   - Main menu: New in → `/collections/new-in`, Ready to wear → `/collections/ready-to-wear`, Couture → `/collections/couture`, Bridal → `/pages/bespoke`, Bespoke → `/pages/bespoke`.
-   - Footer menu: Shipping, Returns and exchanges, Size guide, Contact us (link to policy pages or simple pages).
-5. **Theme settings** (Customize → Theme settings): add the WhatsApp number (with +91) and Instagram link.
-6. **Publish** the theme, and keep the store password on while it's a demo.
+1. **Products:** Admin → Products → Import → upload `setup/products.csv` (14 demo pieces with photos). The three couture pieces have price 0 and the tag `price-on-request`, so the theme hides the price and cart button.
+2. **Collections:** Admin → Products → Collections → create four *automated* collections ("Product tag is equal to"):
+   | Title | Handle | Tag |
+   |---|---|---|
+   | New in | `new-in` | `new-in` |
+   | Ready to wear | `ready-to-wear` | `ready-to-wear` |
+   | Couture | `couture` | `couture` |
+   | Bridal | `bridal` | `bridal` |
+3. **Pages:** Admin → Online Store → Pages → Add page, and pick the **Theme template** on the right:
+   | Title | URL handle | Template |
+   |---|---|---|
+   | Bespoke | `bespoke` | `bespoke` |
+   | About | `about` | `about` |
+   | Contact | `contact` | `contact` |
+   | FAQ | `faq` | `faq` |
+   | Size guide | `size-guide` | `size-guide` |
+4. **Policies:** Settings → Policies → create the refund, shipping, privacy and terms policies (Shopify offers templates). They use the theme's styling automatically.
+5. **Menus:** Online Store → Navigation.
+   - Main menu: New in → `/collections/new-in`, Ready to wear → `/collections/ready-to-wear`, Couture → `/collections/couture`, Bridal → `/collections/bridal`, Bespoke → `/pages/bespoke`, The house → `/pages/about`.
+   - Footer menu: Size guide, FAQ, Contact us, Shipping policy, Refund policy.
+6. **Theme settings** (Customize → Theme settings): logo, favicon, WhatsApp number (with +91) and Instagram link.
+
+### Demo photos
+
+Sections that show pictures have an image picker and a **Demo image URL** field. Until a real photo is uploaded, the demo URL (an Unsplash photo) is shown. Uploading a picture in the editor replaces it. Credits are in `CREDITS.md`.
+
+### Logo
+
+Theme settings → Brand → **Logo** (header), **Footer logo** and **Logo height**. A white or light logo on a transparent background works best on the black header. Without a logo the store name shows as a serif wordmark.
 
 ## Content we need from the brand
 

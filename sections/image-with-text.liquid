@@ -1,6 +1,6 @@
 <section class="section{% if section.settings.ruled %} section--ruled{% endif %}" style="padding-top: {{ section.settings.padding_top }}px">
   <div class="feature{% if section.settings.image_right %} feature--reverse{% endif %}">
-    {% render 'media-slot', image: section.settings.image, label: section.settings.placeholder_label, ratio: section.settings.ratio %}
+    {% render 'media-slot', image: section.settings.image, url: section.settings.image_url, label: section.settings.placeholder_label, ratio: section.settings.ratio %}
     <div class="feature__text reveal">
       {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
       {%- if section.settings.as_page_title -%}
@@ -33,6 +33,7 @@
   "name": "Image with text",
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_url", "label": "Demo image URL", "info": "Used only while no image is uploaded" },
     { "type": "text", "id": "placeholder_label", "label": "Placeholder label", "default": "Embroidery close-up" },
     { "type": "select", "id": "ratio", "label": "Image shape", "default": "11", "options": [{ "value": "11", "label": "Square" }, { "value": "45", "label": "Portrait" }] },
     { "type": "checkbox", "id": "image_right", "label": "Image on the right", "default": false },

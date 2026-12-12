@@ -1,0 +1,33 @@
+<section class="section" style="padding-top: 0; padding-bottom: 120px">
+  <div class="scroll">
+    <table class="size-table">
+      <caption class="visually-hidden">{{ section.settings.caption }}</caption>
+      <thead><tr><th>Size</th>{%- for block in section.blocks -%}<th>{{ block.settings.size }}</th>{%- endfor -%}</tr></thead>
+      <tbody>
+        <tr><th scope="row">Bust ({{ section.settings.unit }})</th>{%- for block in section.blocks -%}<td>{{ block.settings.bust }}</td>{%- endfor -%}</tr>
+        <tr><th scope="row">Waist ({{ section.settings.unit }})</th>{%- for block in section.blocks -%}<td>{{ block.settings.waist }}</td>{%- endfor -%}</tr>
+        <tr><th scope="row">Hips ({{ section.settings.unit }})</th>{%- for block in section.blocks -%}<td>{{ block.settings.hips }}</td>{%- endfor -%}</tr>
+      </tbody>
+    </table>
+  </div>
+  {%- if section.settings.note != blank -%}<div class="body-muted narrow" style="margin-top: 40px">{{ section.settings.note }}</div>{%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Size chart",
+  "settings": [
+    { "type": "text", "id": "caption", "label": "Table caption", "default": "Body measurements" },
+    { "type": "select", "id": "unit", "label": "Unit", "default": "in", "options": [{ "value": "in", "label": "Inches" }, { "value": "cm", "label": "Centimetres" }] },
+    { "type": "richtext", "id": "note", "label": "Note" }
+  ],
+  "blocks": [
+    { "type": "size", "name": "Size", "settings": [
+      { "type": "text", "id": "size", "label": "Size", "default": "S" },
+      { "type": "text", "id": "bust", "label": "Bust" },
+      { "type": "text", "id": "waist", "label": "Waist" },
+      { "type": "text", "id": "hips", "label": "Hips" }
+    ] }
+  ],
+  "presets": [{ "name": "Size chart" }]
+}
+{% endschema %}

@@ -10,16 +10,70 @@
   {
     "name": "Brand",
     "settings": [
-      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
-      { "type": "color", "id": "accent_color", "label": "Accent colour", "default": "#C9A96E" }
+      {
+        "type": "header",
+        "content": "Logo"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "Use a white or light version on a transparent background (PNG or SVG). Leave empty to show the store name as a serif wordmark."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_light",
+        "label": "Footer logo (optional)",
+        "info": "For example the swan mark on its own"
+      },
+      {
+        "type": "range",
+        "id": "logo_height",
+        "label": "Logo height",
+        "min": 24,
+        "max": 96,
+        "step": 2,
+        "unit": "px",
+        "default": 44
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Square, at least 64 \u00d7 64 px"
+      },
+      {
+        "type": "header",
+        "content": "Colour"
+      },
+      {
+        "type": "color",
+        "id": "accent_color",
+        "label": "Accent colour",
+        "default": "#C9A96E"
+      }
     ]
   },
   {
     "name": "Contact",
     "settings": [
-      { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number", "info": "With country code, e.g. +91 98200 00000" },
-      { "type": "checkbox", "id": "show_whatsapp_float", "label": "Show floating WhatsApp button", "default": true },
-      { "type": "url", "id": "instagram_url", "label": "Instagram link" }
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp number",
+        "info": "With country code, e.g. +91 98200 00000"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_whatsapp_float",
+        "label": "Show floating WhatsApp button",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "instagram_url",
+        "label": "Instagram link"
+      }
     ]
   }
 ]

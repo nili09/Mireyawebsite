@@ -1,0 +1,31 @@
+<section class="section{% if section.settings.ruled %} section--ruled{% endif %}" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px">
+  <div class="{% if section.settings.centered %}intro{% else %}narrow{% endif %} reveal" style="display: flex; flex-direction: column; gap: 28px">
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      {%- if section.settings.as_page_title -%}<h1 class="h1">{{ section.settings.heading }}</h1>{%- else -%}<h2 class="h2">{{ section.settings.heading }}</h2>{%- endif -%}
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}<div class="rte{% if section.settings.large %} intro__text{% endif %}">{{ section.settings.text }}</div>{%- endif -%}
+    {%- if section.settings.show_page_content and page.content != blank -%}<div class="rte">{{ page.content }}</div>{%- endif -%}
+    {%- if section.settings.link_label != blank -%}<div><a class="link-line" href="{{ section.settings.link }}">{{ section.settings.link_label }}</a></div>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Rich text",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Heading" },
+    { "type": "checkbox", "id": "as_page_title", "label": "Use as page title", "default": false },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "large", "label": "Large statement text", "default": false },
+    { "type": "checkbox", "id": "centered", "label": "Centred", "default": false },
+    { "type": "checkbox", "id": "show_page_content", "label": "Also show the page's own content", "default": false },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "checkbox", "id": "ruled", "label": "Divider line above", "default": false },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 200, "step": 20, "unit": "px", "default": 120 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 200, "step": 20, "unit": "px", "default": 120 }
+  ],
+  "presets": [{ "name": "Rich text" }]
+}
+{% endschema %}

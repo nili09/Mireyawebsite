@@ -1,39 +1,71 @@
-Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Variant Price,Variant Inventory Policy,Variant Fulfillment Service,Variant Requires Shipping,Variant Taxable,Status
-sequin-beads-embroidered-mini-dress,Sequin & Beads Embroidered Mini Dress,"<p>Placeholder description. [FABRIC, LINING AND EMBELLISHMENT DETAILS]. Hand finished in our Mumbai atelier.</p>",Mireya Sanya,Ready to wear,"new-in, ready-to-wear",TRUE,Size,XS,74200,continue,manual,TRUE,TRUE,active
-sequin-beads-embroidered-mini-dress,,,,,,,,S,74200,continue,manual,TRUE,TRUE,
-sequin-beads-embroidered-mini-dress,,,,,,,,M,74200,continue,manual,TRUE,TRUE,
-sequin-beads-embroidered-mini-dress,,,,,,,,L,74200,continue,manual,TRUE,TRUE,
-sequin-beads-embroidered-mini-dress,,,,,,,,XL,74200,continue,manual,TRUE,TRUE,
-sequin-beads-embroidered-mini-dress,,,,,,,,XXL,74200,continue,manual,TRUE,TRUE,
-geometric-cutout-detail-short-dress,Geometric Cutout Detail Short Dress,"<p>Placeholder description. [FABRIC, LINING AND EMBELLISHMENT DETAILS]. Hand finished in our Mumbai atelier.</p>",Mireya Sanya,Ready to wear,"new-in, ready-to-wear",TRUE,Size,XS,106000,continue,manual,TRUE,TRUE,active
-geometric-cutout-detail-short-dress,,,,,,,,S,106000,continue,manual,TRUE,TRUE,
-geometric-cutout-detail-short-dress,,,,,,,,M,106000,continue,manual,TRUE,TRUE,
-geometric-cutout-detail-short-dress,,,,,,,,L,106000,continue,manual,TRUE,TRUE,
-geometric-cutout-detail-short-dress,,,,,,,,XL,106000,continue,manual,TRUE,TRUE,
-geometric-cutout-detail-short-dress,,,,,,,,XXL,106000,continue,manual,TRUE,TRUE,
-cutout-sheer-fish-cut-gown,Cutout Sheer Fish-cut Gown,"<p>Placeholder description. [FABRIC, LINING AND EMBELLISHMENT DETAILS]. Hand finished in our Mumbai atelier.</p>",Mireya Sanya,Ready to wear,"new-in, ready-to-wear",TRUE,Size,XS,63600,continue,manual,TRUE,TRUE,active
-cutout-sheer-fish-cut-gown,,,,,,,,S,63600,continue,manual,TRUE,TRUE,
-cutout-sheer-fish-cut-gown,,,,,,,,M,63600,continue,manual,TRUE,TRUE,
-cutout-sheer-fish-cut-gown,,,,,,,,L,63600,continue,manual,TRUE,TRUE,
-cutout-sheer-fish-cut-gown,,,,,,,,XL,63600,continue,manual,TRUE,TRUE,
-cutout-sheer-fish-cut-gown,,,,,,,,XXL,63600,continue,manual,TRUE,TRUE,
-hand-embroidered-sculpted-dress,Hand Embroidered Sculpted Dress,"<p>Placeholder description. [FABRIC, LINING AND EMBELLISHMENT DETAILS]. Hand finished in our Mumbai atelier.</p>",Mireya Sanya,Ready to wear,"new-in, ready-to-wear",TRUE,Size,XS,127200,continue,manual,TRUE,TRUE,active
-hand-embroidered-sculpted-dress,,,,,,,,S,127200,continue,manual,TRUE,TRUE,
-hand-embroidered-sculpted-dress,,,,,,,,M,127200,continue,manual,TRUE,TRUE,
-hand-embroidered-sculpted-dress,,,,,,,,L,127200,continue,manual,TRUE,TRUE,
-hand-embroidered-sculpted-dress,,,,,,,,XL,127200,continue,manual,TRUE,TRUE,
-hand-embroidered-sculpted-dress,,,,,,,,XXL,127200,continue,manual,TRUE,TRUE,
-stripe-cutdana-embroidered-dress,Stripe Cutdana Embroidered Dress,"<p>Placeholder description. [FABRIC, LINING AND EMBELLISHMENT DETAILS]. Hand finished in our Mumbai atelier.</p>",Mireya Sanya,Ready to wear,ready-to-wear,TRUE,Size,XS,106000,continue,manual,TRUE,TRUE,active
-stripe-cutdana-embroidered-dress,,,,,,,,S,106000,continue,manual,TRUE,TRUE,
-stripe-cutdana-embroidered-dress,,,,,,,,M,106000,continue,manual,TRUE,TRUE,
-stripe-cutdana-embroidered-dress,,,,,,,,L,106000,continue,manual,TRUE,TRUE,
-stripe-cutdana-embroidered-dress,,,,,,,,XL,106000,continue,manual,TRUE,TRUE,
-stripe-cutdana-embroidered-dress,,,,,,,,XXL,106000,continue,manual,TRUE,TRUE,
-floral-embroidered-mesh-gown,Floral Embroidered Mesh Gown,"<p>Placeholder description. [FABRIC, LINING AND EMBELLISHMENT DETAILS]. Hand finished in our Mumbai atelier.</p>",Mireya Sanya,Ready to wear,ready-to-wear,TRUE,Size,XS,132500,continue,manual,TRUE,TRUE,active
-floral-embroidered-mesh-gown,,,,,,,,S,132500,continue,manual,TRUE,TRUE,
-floral-embroidered-mesh-gown,,,,,,,,M,132500,continue,manual,TRUE,TRUE,
-floral-embroidered-mesh-gown,,,,,,,,L,132500,continue,manual,TRUE,TRUE,
-floral-embroidered-mesh-gown,,,,,,,,XL,132500,continue,manual,TRUE,TRUE,
-floral-embroidered-mesh-gown,,,,,,,,XXL,132500,continue,manual,TRUE,TRUE,
-metal-floral-sculpted-gown,Metal Floral Sculpted Gown,"<p>Placeholder description. [FABRIC, LINING AND EMBELLISHMENT DETAILS]. Hand finished in our Mumbai atelier.</p>",Mireya Sanya,Couture,"couture, price-on-request",TRUE,Title,Default Title,0,continue,manual,TRUE,TRUE,active
-sculpted-bridal-gown,Sculpted Bridal Gown,"<p>Placeholder description. [FABRIC, LINING AND EMBELLISHMENT DETAILS]. Hand finished in our Mumbai atelier.</p>",Mireya Sanya,Couture,"couture, price-on-request",TRUE,Title,Default Title,0,continue,manual,TRUE,TRUE,active
+Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Variant Price,Variant Inventory Policy,Variant Fulfillment Service,Variant Requires Shipping,Variant Taxable,Image Src,Image Position,Image Alt Text,Status
+silver-sequin-sculpted-mini-dress,Silver Sequin Sculpted Mini Dress,"<p>A one-shoulder mini dress worked entirely in hand-set silver sequins, with a sculpted puff sleeve.</p><p>Demo product: placeholder name, photo and price.</p>",Mireya Sanya,Ready to wear,"new-in, ready-to-wear",TRUE,Size,XS,74200,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1582533575066-75bd83ac91de?w=2000&q=85&fm=jpg,1,Silver Sequin Sculpted Mini Dress,active
+silver-sequin-sculpted-mini-dress,,,,,,,,S,74200,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1582533561751-ef6f6ab93a2e?w=2000&q=85&fm=jpg,2,Silver Sequin Sculpted Mini Dress,
+silver-sequin-sculpted-mini-dress,,,,,,,,M,74200,continue,manual,TRUE,TRUE,,,,
+silver-sequin-sculpted-mini-dress,,,,,,,,L,74200,continue,manual,TRUE,TRUE,,,,
+silver-sequin-sculpted-mini-dress,,,,,,,,XL,74200,continue,manual,TRUE,TRUE,,,,
+silver-sequin-sculpted-mini-dress,,,,,,,,XXL,74200,continue,manual,TRUE,TRUE,,,,
+gold-fringe-cocktail-dress,Gold Fringe Cocktail Dress,"<p>Cascading gold bugle-bead fringe on a fitted cocktail silhouette that moves with every step.</p><p>Demo product: placeholder name, photo and price.</p>",Mireya Sanya,Ready to wear,"new-in, ready-to-wear",TRUE,Size,XS,68900,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1789972181238-624c83e47cd4?w=2000&q=85&fm=jpg,1,Gold Fringe Cocktail Dress,active
+gold-fringe-cocktail-dress,,,,,,,,S,68900,continue,manual,TRUE,TRUE,,,,
+gold-fringe-cocktail-dress,,,,,,,,M,68900,continue,manual,TRUE,TRUE,,,,
+gold-fringe-cocktail-dress,,,,,,,,L,68900,continue,manual,TRUE,TRUE,,,,
+gold-fringe-cocktail-dress,,,,,,,,XL,68900,continue,manual,TRUE,TRUE,,,,
+gold-fringe-cocktail-dress,,,,,,,,XXL,68900,continue,manual,TRUE,TRUE,,,,
+noir-sequin-plunge-gown,Noir Sequin Plunge Gown,"<p>A floor-length column in black sequins with a deep plunge neckline and open back.</p><p>Demo product: placeholder name, photo and price.</p>",Mireya Sanya,Ready to wear,"new-in, ready-to-wear",TRUE,Size,XS,106000,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1779763320462-a60f48e56b03?w=2000&q=85&fm=jpg,1,Noir Sequin Plunge Gown,active
+noir-sequin-plunge-gown,,,,,,,,S,106000,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1779763320794-e5c2483bae28?w=2000&q=85&fm=jpg,2,Noir Sequin Plunge Gown,
+noir-sequin-plunge-gown,,,,,,,,M,106000,continue,manual,TRUE,TRUE,,,,
+noir-sequin-plunge-gown,,,,,,,,L,106000,continue,manual,TRUE,TRUE,,,,
+noir-sequin-plunge-gown,,,,,,,,XL,106000,continue,manual,TRUE,TRUE,,,,
+noir-sequin-plunge-gown,,,,,,,,XXL,106000,continue,manual,TRUE,TRUE,,,,
+violet-satin-slit-gown,Violet Satin Slit Gown,"<p>Liquid violet satin with a beaded bodice and a high front slit.</p><p>Demo product: placeholder name, photo and price.</p>",Mireya Sanya,Ready to wear,"new-in, ready-to-wear",TRUE,Size,XS,63600,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1765229277457-dd2f9f259f17?w=2000&q=85&fm=jpg,1,Violet Satin Slit Gown,active
+violet-satin-slit-gown,,,,,,,,S,63600,continue,manual,TRUE,TRUE,,,,
+violet-satin-slit-gown,,,,,,,,M,63600,continue,manual,TRUE,TRUE,,,,
+violet-satin-slit-gown,,,,,,,,L,63600,continue,manual,TRUE,TRUE,,,,
+violet-satin-slit-gown,,,,,,,,XL,63600,continue,manual,TRUE,TRUE,,,,
+violet-satin-slit-gown,,,,,,,,XXL,63600,continue,manual,TRUE,TRUE,,,,
+emerald-glitter-ball-gown,Emerald Glitter Ball Gown,"<p>A full tulle skirt dusted in emerald glitter under a fitted, embellished bodice.</p><p>Demo product: placeholder name, photo and price.</p>",Mireya Sanya,Ready to wear,ready-to-wear,TRUE,Size,XS,127200,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1765871421513-452fe03d15cc?w=2000&q=85&fm=jpg,1,Emerald Glitter Ball Gown,active
+emerald-glitter-ball-gown,,,,,,,,S,127200,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1765871422489-a244dbc9c3d1?w=2000&q=85&fm=jpg,2,Emerald Glitter Ball Gown,
+emerald-glitter-ball-gown,,,,,,,,M,127200,continue,manual,TRUE,TRUE,,,,
+emerald-glitter-ball-gown,,,,,,,,L,127200,continue,manual,TRUE,TRUE,,,,
+emerald-glitter-ball-gown,,,,,,,,XL,127200,continue,manual,TRUE,TRUE,,,,
+emerald-glitter-ball-gown,,,,,,,,XXL,127200,continue,manual,TRUE,TRUE,,,,
+champagne-sequin-column-gown,Champagne Sequin Column Gown,"<p>A sculpted column gown in champagne sequins, cut close to the body.</p><p>Demo product: placeholder name, photo and price.</p>",Mireya Sanya,Ready to wear,ready-to-wear,TRUE,Size,XS,132500,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1790862303825-3040239aa1b6?w=2000&q=85&fm=jpg,1,Champagne Sequin Column Gown,active
+champagne-sequin-column-gown,,,,,,,,S,132500,continue,manual,TRUE,TRUE,,,,
+champagne-sequin-column-gown,,,,,,,,M,132500,continue,manual,TRUE,TRUE,,,,
+champagne-sequin-column-gown,,,,,,,,L,132500,continue,manual,TRUE,TRUE,,,,
+champagne-sequin-column-gown,,,,,,,,XL,132500,continue,manual,TRUE,TRUE,,,,
+champagne-sequin-column-gown,,,,,,,,XXL,132500,continue,manual,TRUE,TRUE,,,,
+rose-petal-tulle-gown,Rose Petal Tulle Gown,"<p>Hand-cut 3D petals scattered over a strapless bodice and a sweeping sheer train.</p><p>Demo product: placeholder name, photo and price.</p>",Mireya Sanya,Ready to wear,ready-to-wear,TRUE,Size,XS,118000,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1568252542512-9fe8fe9c87bb?w=2000&q=85&fm=jpg,1,Rose Petal Tulle Gown,active
+rose-petal-tulle-gown,,,,,,,,S,118000,continue,manual,TRUE,TRUE,,,,
+rose-petal-tulle-gown,,,,,,,,M,118000,continue,manual,TRUE,TRUE,,,,
+rose-petal-tulle-gown,,,,,,,,L,118000,continue,manual,TRUE,TRUE,,,,
+rose-petal-tulle-gown,,,,,,,,XL,118000,continue,manual,TRUE,TRUE,,,,
+rose-petal-tulle-gown,,,,,,,,XXL,118000,continue,manual,TRUE,TRUE,,,,
+sapphire-embellished-gown,Sapphire Embellished Gown,"<p>An off-shoulder sapphire gown with tonal beadwork across the bodice.</p><p>Demo product: placeholder name, photo and price.</p>",Mireya Sanya,Ready to wear,ready-to-wear,TRUE,Size,XS,96500,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1617258856138-402b60da4e2a?w=2000&q=85&fm=jpg,1,Sapphire Embellished Gown,active
+sapphire-embellished-gown,,,,,,,,S,96500,continue,manual,TRUE,TRUE,,,,
+sapphire-embellished-gown,,,,,,,,M,96500,continue,manual,TRUE,TRUE,,,,
+sapphire-embellished-gown,,,,,,,,L,96500,continue,manual,TRUE,TRUE,,,,
+sapphire-embellished-gown,,,,,,,,XL,96500,continue,manual,TRUE,TRUE,,,,
+sapphire-embellished-gown,,,,,,,,XXL,96500,continue,manual,TRUE,TRUE,,,,
+powder-blue-floral-gown,Powder Blue Floral Gown,"<p>Powder blue tulle with long sheer sleeves and hand-appliquéd florals.</p><p>Demo product: placeholder name, photo and price.</p>",Mireya Sanya,Ready to wear,ready-to-wear,TRUE,Size,XS,112000,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1610048616025-11a3dcc9fd0b?w=2000&q=85&fm=jpg,1,Powder Blue Floral Gown,active
+powder-blue-floral-gown,,,,,,,,S,112000,continue,manual,TRUE,TRUE,,,,
+powder-blue-floral-gown,,,,,,,,M,112000,continue,manual,TRUE,TRUE,,,,
+powder-blue-floral-gown,,,,,,,,L,112000,continue,manual,TRUE,TRUE,,,,
+powder-blue-floral-gown,,,,,,,,XL,112000,continue,manual,TRUE,TRUE,,,,
+powder-blue-floral-gown,,,,,,,,XXL,112000,continue,manual,TRUE,TRUE,,,,
+stardust-mermaid-gown,Stardust Mermaid Gown,"<p>A mermaid silhouette in silver-grey sequins with an open back.</p><p>Demo product: placeholder name, photo and price.</p>",Mireya Sanya,Ready to wear,ready-to-wear,TRUE,Size,XS,124000,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1547697933-66bcb20f114a?w=2000&q=85&fm=jpg,1,Stardust Mermaid Gown,active
+stardust-mermaid-gown,,,,,,,,S,124000,continue,manual,TRUE,TRUE,,,,
+stardust-mermaid-gown,,,,,,,,M,124000,continue,manual,TRUE,TRUE,,,,
+stardust-mermaid-gown,,,,,,,,L,124000,continue,manual,TRUE,TRUE,,,,
+stardust-mermaid-gown,,,,,,,,XL,124000,continue,manual,TRUE,TRUE,,,,
+stardust-mermaid-gown,,,,,,,,XXL,124000,continue,manual,TRUE,TRUE,,,,
+noir-slit-column-dress,Noir Slit Column Dress,"<p>A pared-back black column dress with a sculpted neckline and thigh-high slit.</p><p>Demo product: placeholder name, photo and price.</p>",Mireya Sanya,Ready to wear,ready-to-wear,TRUE,Size,XS,58000,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1623580674393-edf6eb7090f8?w=2000&q=85&fm=jpg,1,Noir Slit Column Dress,active
+noir-slit-column-dress,,,,,,,,S,58000,continue,manual,TRUE,TRUE,,,,
+noir-slit-column-dress,,,,,,,,M,58000,continue,manual,TRUE,TRUE,,,,
+noir-slit-column-dress,,,,,,,,L,58000,continue,manual,TRUE,TRUE,,,,
+noir-slit-column-dress,,,,,,,,XL,58000,continue,manual,TRUE,TRUE,,,,
+noir-slit-column-dress,,,,,,,,XXL,58000,continue,manual,TRUE,TRUE,,,,
+blush-beaded-couture-gown,Blush Beaded Couture Gown,"<p>A couture ball gown in blush tulle, embroidered with crystals and 3D florals. Made to measure.</p><p>Demo product: placeholder name, photo and price.</p>",Mireya Sanya,Couture,"couture, price-on-request",TRUE,Title,Default Title,0,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1760893107461-baee57948240?w=2000&q=85&fm=jpg,1,Blush Beaded Couture Gown,active
+noir-tiered-ruffle-gown,Noir Tiered Ruffle Gown,"<p>Tier upon tier of black ruffles on an off-shoulder high-low gown. Made to measure.</p><p>Demo product: placeholder name, photo and price.</p>",Mireya Sanya,Couture,"couture, price-on-request",TRUE,Title,Default Title,0,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1568251188392-ae32f898cb3b?w=2000&q=85&fm=jpg,1,Noir Tiered Ruffle Gown,active
+ivory-sculpted-bridal-gown,Ivory Sculpted Bridal Gown,"<p>An ivory corseted bridal gown with lace appliqué and a sculpted bodice. Made to measure.</p><p>Demo product: placeholder name, photo and price.</p>",Mireya Sanya,Couture,"couture, bridal, price-on-request",TRUE,Title,Default Title,0,continue,manual,TRUE,TRUE,https://images.unsplash.com/photo-1774009501393-bac5a0a11afc?w=2000&q=85&fm=jpg,1,Ivory Sculpted Bridal Gown,active
+ivory-sculpted-bridal-gown,,,,,,,,,,,,,,https://images.unsplash.com/photo-1774660810310-5023390fe028?w=2000&q=85&fm=jpg,2,Ivory Sculpted Bridal Gown,

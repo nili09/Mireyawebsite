@@ -1,0 +1,107 @@
+{
+  "sections": {
+    "intro": {
+      "type": "image-with-text",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "image_url": "https://images.unsplash.com/photo-1497997092403-f091fcf5b6c4",
+        "placeholder_label": "Atelier photo",
+        "ratio": "45",
+        "image_right": true,
+        "as_page_title": true,
+        "padding_top": 120,
+        "eyebrow": "The house",
+        "heading": "A Mumbai atelier, built on handwork",
+        "text": "<p>Mireya Sanya makes gowns and occasion dresses in its own Mumbai atelier. Every piece is cut, embroidered and finished by hand by a team of karigars, pattern cutters and tailors.</p><p>[FOUNDER STORY: who started the label, when, and why.]</p>"
+      }
+    },
+    "statement": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "Our approach",
+        "heading": "",
+        "text": "<p>Fewer pieces, made slowly, made to last. Florals are built petal by petal, cutouts are shaped on the body, and nothing leaves the atelier until it fits.</p>",
+        "large": true,
+        "centered": true,
+        "ruled": true,
+        "padding_top": 140,
+        "padding_bottom": 140
+      }
+    },
+    "craft": {
+      "type": "image-with-text",
+      "blocks": {
+        "i1": {
+          "type": "item",
+          "settings": {
+            "text": "3D floral appliqué"
+          }
+        },
+        "i2": {
+          "type": "item",
+          "settings": {
+            "text": "Cutdana, sequin and bead embroidery"
+          }
+        },
+        "i3": {
+          "type": "item",
+          "settings": {
+            "text": "Sculpted cutouts and metal florals"
+          }
+        },
+        "i4": {
+          "type": "item",
+          "settings": {
+            "text": "Made to order, or made to measure"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "settings": {
+        "image_url": "https://images.unsplash.com/photo-1568288796918-03e7d93306bd",
+        "placeholder_label": "Hands at work",
+        "ratio": "11",
+        "padding_top": 0,
+        "eyebrow": "The craft",
+        "heading": "Every stitch by hand",
+        "text": "<p>Our embroiderers work on the frame, the traditional adda, setting each sequin and bead by hand. A single gown can take [X] hours of handwork.</p>"
+      }
+    },
+    "texture": {
+      "type": "image-with-text",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "image_url": "https://images.unsplash.com/photo-1703704018905-c00a86754cc9",
+        "placeholder_label": "Fabric detail",
+        "ratio": "45",
+        "image_right": true,
+        "padding_top": 180,
+        "eyebrow": "Materials",
+        "heading": "Chosen for the way they catch light",
+        "text": "<p>[FABRICS AND SOURCING: silks, tulles, crepes, sequins and beads, and where they come from.]</p>",
+        "button_1": "Book an appointment",
+        "link_1": "/pages/bespoke"
+      }
+    },
+    "cta": {
+      "type": "cta-banner",
+      "settings": {
+        "link_1": "/pages/bespoke"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "statement",
+    "craft",
+    "texture",
+    "cta"
+  ]
+}

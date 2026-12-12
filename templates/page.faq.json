@@ -1,0 +1,67 @@
+{
+  "sections": {
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q0": {
+          "type": "question",
+          "settings": {
+            "question": "How long does a made-to-order piece take?",
+            "answer": "<p>Ready-to-wear pieces are made to order and ship in [X] weeks. Couture and bridal pieces usually take [X] to [X] weeks from your first consultation.</p>"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I order in my own measurements?",
+            "answer": "<p>Yes. Choose <em>Custom measurements</em> on any ready-to-wear piece and our team will message you on WhatsApp after checkout to take your measurements.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship outside India?",
+            "answer": "<p>[SHIPPING COUNTRIES AND TIMES]. Duties and taxes for international orders are [INCLUDED / PAID ON DELIVERY].</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange a piece?",
+            "answer": "<p>Because each piece is made to order, [RETURNS POLICY]. Please read our returns policy before ordering.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How do I book a bridal or couture appointment?",
+            "answer": "<p>Book a consultation on our <a href=\"/pages/bespoke\">bespoke page</a>, at the Mumbai showroom or by video call.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How should I care for an embellished garment?",
+            "answer": "<p>Dry clean only. Store flat or on a padded hanger inside the garment bag provided, away from damp and direct sunlight.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {
+        "eyebrow": "Client care",
+        "heading": "Frequently asked questions",
+        "text": "<p>Can't find your answer? <a href=\"/pages/contact\">Write to us</a> or message us on WhatsApp.</p>"
+      }
+    }
+  },
+  "order": [
+    "faq"
+  ]
+}

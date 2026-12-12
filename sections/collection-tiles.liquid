@@ -2,7 +2,7 @@
   <div class="tiles">
     {%- for block in section.blocks -%}
       <a href="{{ block.settings.link | default: '#' }}" class="tile reveal" {{ block.shopify_attributes }}>
-        {% render 'media-slot', image: block.settings.image, label: block.settings.placeholder_label, ratio: '45' %}
+        {% render 'media-slot', image: block.settings.image, url: block.settings.image_url, label: block.settings.placeholder_label, ratio: '45', position: 'object-position: 50% 25%' %}
         <div class="tile__meta">
           <h2 class="tile__title">{{ block.settings.title }}</h2>
           <span class="tile__note">{{ block.settings.note }}</span>
@@ -22,6 +22,7 @@
       "type": "tile", "name": "Tile",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_url", "label": "Demo image URL", "info": "Used only while no image is uploaded" },
         { "type": "text", "id": "placeholder_label", "label": "Placeholder label", "default": "Collection photo" },
         { "type": "text", "id": "title", "label": "Title", "default": "Ready to wear" },
         { "type": "text", "id": "note", "label": "Note", "default": "Priced, made in your size · Shop now" },

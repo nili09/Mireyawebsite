@@ -1,8 +1,23 @@
+{%- liquid
+  assign panels = 1
+  if section.settings.image_2 != blank or section.settings.image_url_2 != blank
+    assign panels = 2
+  endif
+  if section.settings.image_3 != blank or section.settings.image_url_3 != blank
+    assign panels = 3
+  endif
+-%}
 <section class="hero" style="min-height: {{ section.settings.height }}px">
   {%- if section.settings.video != blank -%}
     <div class="slot">{{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '2400x', style: 'width:100%;height:100%;object-fit:cover' }}</div>
+  {%- elsif panels > 1 -%}
+    <div class="hero__panels hero__panels--{{ panels }}">
+      {% render 'media-slot', image: section.settings.image, url: section.settings.image_url, label: 'Campaign photo', sizes: '(min-width: 860px) 34vw, 100vw', eager: true, position: 'object-position: 50% 20%' %}
+      {% render 'media-slot', image: section.settings.image_2, url: section.settings.image_url_2, label: 'Campaign photo', sizes: '34vw', eager: true, position: 'object-position: 50% 20%' %}
+      {%- if panels > 2 -%}{% render 'media-slot', image: section.settings.image_3, url: section.settings.image_url_3, label: 'Campaign photo', sizes: '34vw', eager: true, position: 'object-position: 50% 20%' %}{%- endif -%}
+    </div>
   {%- else -%}
-    {% render 'media-slot', image: section.settings.image, label: 'Campaign photo or film', top: true, sizes: '100vw', eager: true %}
+    {% render 'media-slot', image: section.settings.image, url: section.settings.image_url, label: 'Campaign photo or film', top: true, sizes: '100vw', eager: true %}
   {%- endif -%}
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="hero__content">
@@ -11,7 +26,7 @@
     {%- if section.settings.text != blank -%}<p class="lede">{{ section.settings.text }}</p>{%- endif -%}
     <div class="btn-row">
       {%- if section.settings.button_1 != blank -%}<a class="btn btn--solid" href="{{ section.settings.link_1 }}">{{ section.settings.button_1 }}</a>{%- endif -%}
-      {%- if section.settings.button_2 != blank -%}<a class="btn" href="{{ section.settings.link_2 }}">{{ section.settings.button_2 }}</a>{%- endif -%}
+      {%- if section.settings.button_2 != blank -%}<a class="btn btn--ghost" href="{{ section.settings.link_2 }}">{{ section.settings.button_2 }}</a>{%- endif -%}
     </div>
   </div>
 </section>
@@ -20,6 +35,11 @@
   "name": "Hero",
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_url", "label": "Demo image URL", "info": "Used only while no image is uploaded" },
+    { "type": "image_picker", "id": "image_2", "label": "Second image (optional, shows side by side)" },
+    { "type": "text", "id": "image_url_2", "label": "Second demo image URL" },
+    { "type": "image_picker", "id": "image_3", "label": "Third image (optional)" },
+    { "type": "text", "id": "image_url_3", "label": "Third demo image URL" },
     { "type": "video", "id": "video", "label": "Video (optional, plays muted on loop)" },
     { "type": "range", "id": "height", "label": "Height", "min": 480, "max": 1000, "step": 20, "unit": "px", "default": 820 },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The new collection" },
