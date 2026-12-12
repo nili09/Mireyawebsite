@@ -1,0 +1,8 @@
+<div class="page-head"><p class="eyebrow">{{ article.published_at | date: '%d %B %Y' }}</p><h1 class="h1">{{ article.title | escape }}</h1></div>
+<section style="padding: 0 var(--gutter) 160px">
+  {%- if article.image -%}<div style="margin-bottom: 56px">{% render 'media-slot', image: article.image, label: article.title, sizes: '100vw' %}</div>{%- endif -%}
+  <div class="rte narrow">{{ article.content }}</div>
+</section>
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

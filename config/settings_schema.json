@@ -1,0 +1,25 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Mireya Sanya",
+    "theme_version": "0.1.0",
+    "theme_author": "Mireya Sanya",
+    "theme_documentation_url": "https://github.com/nili09/mireyawebsite",
+    "theme_support_url": "https://github.com/nili09/mireyawebsite"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      { "type": "color", "id": "accent_color", "label": "Accent colour", "default": "#C9A96E" }
+    ]
+  },
+  {
+    "name": "Contact",
+    "settings": [
+      { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number", "info": "With country code, e.g. +91 98200 00000" },
+      { "type": "checkbox", "id": "show_whatsapp_float", "label": "Show floating WhatsApp button", "default": true },
+      { "type": "url", "id": "instagram_url", "label": "Instagram link" }
+    ]
+  }
+]

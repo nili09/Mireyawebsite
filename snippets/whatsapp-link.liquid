@@ -1,0 +1,3 @@
+{%- comment -%} Outputs a wa.me URL with optional prefilled text. Accepts: text {%- endcomment -%}
+{%- assign num = settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' -%}
+{%- if num != blank -%}https://wa.me/{{ num }}{% if text %}?text={{ text | url_encode }}{% endif %}{%- else -%}#{%- endif -%}

@@ -1,0 +1,49 @@
+<section id="book" class="section section--ruled" style="padding-top: 120px; padding-bottom: 160px">
+  <div class="book">
+    <div class="book__aside">
+      <h2 class="h1" style="font-size: clamp(36px, 3.9vw, 56px)">{{ section.settings.heading }}</h2>
+      <p class="body-muted">{{ section.settings.text }}</p>
+      <dl>
+        <div><dt>Showroom</dt><dd>{{ section.settings.address }}</dd></div>
+        <div><dt>Hours</dt><dd>{{ section.settings.hours }}</dd></div>
+        <div><dt>WhatsApp</dt><dd>{% if settings.whatsapp_number != blank %}<a href="{% render 'whatsapp-link' %}" style="color: inherit">{{ settings.whatsapp_number }}</a>{% else %}[NUMBER]{% endif %}</dd></div>
+      </dl>
+    </div>
+    {%- form 'contact', class: 'book__form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="field--full form-msg" role="status">Thank you. We'll confirm your appointment on WhatsApp shortly.</p>
+      {%- endif -%}
+      {%- if form.errors -%}<div class="field--full form-msg">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <input type="hidden" name="contact[Enquiry]" value="Bespoke consultation">
+      <div class="field"><label for="b-name">Full name</label><input id="b-name" name="contact[name]" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="b-phone">Phone (WhatsApp)</label><input id="b-phone" name="contact[phone]" type="tel" autocomplete="tel" required></div>
+      <div class="field"><label for="b-email">Email</label><input id="b-email" name="contact[email]" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="b-city">City</label><input id="b-city" name="contact[City]" type="text" autocomplete="address-level2"></div>
+      <div class="field"><label for="b-occasion">Occasion</label>
+        <select id="b-occasion" name="contact[Occasion]"><option>Wedding</option><option>Reception</option><option>Engagement</option><option>Cocktail or party</option><option>Other</option></select>
+      </div>
+      <div class="field"><label for="b-date">Event date</label><input id="b-date" name="contact[Event date]" type="date"></div>
+      <fieldset class="field field--full">
+        <legend style="margin-bottom: 14px">Appointment</legend>
+        <div class="radio-row swatches">
+          <label class="swatch"><input type="radio" name="contact[Appointment]" value="Showroom visit" checked><span>Showroom visit</span></label>
+          <label class="swatch"><input type="radio" name="contact[Appointment]" value="Video call"><span>Video call</span></label>
+        </div>
+      </fieldset>
+      <div class="field field--full"><label for="b-notes">Tell us about the piece you have in mind</label><textarea id="b-notes" name="contact[body]"></textarea></div>
+      <div class="field--full"><button type="submit" class="btn btn--solid" style="min-width: 260px">Request appointment</button></div>
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Booking form",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Book a consultation" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Tell us a little about your occasion and we'll confirm a time on WhatsApp within [X] hours." },
+    { "type": "text", "id": "address", "label": "Showroom address", "default": "[SHOWROOM ADDRESS], Mumbai" },
+    { "type": "text", "id": "hours", "label": "Hours", "default": "[DAYS AND HOURS], by appointment" }
+  ],
+  "presets": [{ "name": "Booking form" }]
+}
+{% endschema %}

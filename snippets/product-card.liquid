@@ -1,0 +1,22 @@
+{%- liquid
+  assign on_request = false
+  if product.tags contains 'price-on-request' or product.tags contains 'Price on request'
+    assign on_request = true
+  endif
+-%}
+<a href="{{ product.url }}" class="card reveal">
+  <div style="position: relative">
+    {% render 'media-slot', image: product.featured_media.preview_image, label: 'Product photo', ratio: '34', sizes: '(min-width: 860px) 25vw, 50vw' %}
+    {%- if on_request -%}<span class="card__badge">Couture</span>{%- endif -%}
+  </div>
+  <span class="card__title">{{ product.title | escape }}</span>
+  <span class="card__price">
+    {%- if on_request -%}
+      Price on request
+    {%- elsif product.price_varies -%}
+      From {{ product.price_min | money_without_trailing_zeros }}
+    {%- else -%}
+      {{ product.price | money_without_trailing_zeros }}
+    {%- endif -%}
+  </span>
+</a>

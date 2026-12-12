@@ -1,0 +1,17 @@
+<section class="section intro reveal">
+  {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+  <p class="intro__text">{{ section.settings.text }}</p>
+  {%- if section.settings.link_label != blank -%}<a class="link-line" href="{{ section.settings.link }}">{{ section.settings.link_label }}</a>{%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Intro statement",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The house" },
+    { "type": "textarea", "id": "text", "label": "Statement", "default": "Mireya Sanya is a Mumbai couture label for gowns and occasion dresses — three-dimensional florals, sculpted cutouts and beadwork, finished by hand in our own atelier." },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Inside the atelier" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "Intro statement" }]
+}
+{% endschema %}

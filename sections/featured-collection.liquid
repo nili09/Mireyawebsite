@@ -1,0 +1,35 @@
+{%- assign col = section.settings.collection -%}
+<section class="section" style="padding-bottom: {{ section.settings.padding_bottom }}px">
+  <div class="section-head">
+    <h2 class="h2">{{ section.settings.heading }}</h2>
+    {%- if col != blank -%}<a class="link-line" href="{{ col.url }}">{{ section.settings.link_label }}</a>{%- endif -%}
+  </div>
+  <div class="grid">
+    {%- if col != blank and col.products_count > 0 -%}
+      {%- for product in col.products limit: section.settings.limit -%}
+        {% render 'product-card', product: product %}
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (1..section.settings.limit) -%}
+        <div class="card">
+          {% render 'media-slot', label: 'Product photo', ratio: '34' %}
+          <span class="card__title">Product name</span>
+          <span class="card__price">₹00,000</span>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "New in" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "View all pieces" },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 200, "step": 20, "unit": "px", "default": 0 }
+  ],
+  "presets": [{ "name": "Featured collection" }]
+}
+{% endschema %}

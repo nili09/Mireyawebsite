@@ -1,0 +1,17 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": { "type": "menu", "settings": { "heading": "Shop", "menu": "main-menu" } },
+        "care": { "type": "menu", "settings": { "heading": "Client care", "menu": "footer" } },
+        "visit": { "type": "text", "settings": { "heading": "Visit", "text": "<p>Mumbai showroom<br>[SHOWROOM ADDRESS]</p>", "link_label": "Book an appointment", "link": "/pages/bespoke" } }
+      },
+      "block_order": ["shop", "care", "visit"],
+      "settings": { "newsletter_text": "Hear about new collections first." }
+    }
+  },
+  "order": ["footer"]
+}

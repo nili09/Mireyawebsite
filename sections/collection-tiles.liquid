@@ -1,0 +1,35 @@
+<section class="section{% if section.settings.flush_top %} section--tight{% endif %}" style="{% if section.settings.flush_top %}padding-top:0;padding-bottom:0{% endif %}">
+  <div class="tiles">
+    {%- for block in section.blocks -%}
+      <a href="{{ block.settings.link | default: '#' }}" class="tile reveal" {{ block.shopify_attributes }}>
+        {% render 'media-slot', image: block.settings.image, label: block.settings.placeholder_label, ratio: '45' %}
+        <div class="tile__meta">
+          <h2 class="tile__title">{{ block.settings.title }}</h2>
+          <span class="tile__note">{{ block.settings.note }}</span>
+        </div>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Collection tiles",
+  "settings": [
+    { "type": "checkbox", "id": "flush_top", "label": "Remove top and bottom spacing", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "tile", "name": "Tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "placeholder_label", "label": "Placeholder label", "default": "Collection photo" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Ready to wear" },
+        { "type": "text", "id": "note", "label": "Note", "default": "Priced, made in your size · Shop now" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [{ "name": "Collection tiles", "blocks": [{ "type": "tile" }, { "type": "tile" }] }]
+}
+{% endschema %}

@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "intro": {
+      "type": "image-with-text",
+      "settings": {
+        "placeholder_label": "Bridal portrait", "ratio": "45", "image_right": true, "as_page_title": true, "padding_top": 120,
+        "eyebrow": "Couture & Bridal", "heading": "Made for you, by appointment",
+        "text": "<p>Bridal, reception and couture pieces, made to your measurements in our Mumbai atelier. Start with a conversation at the showroom or on a video call.</p>",
+        "button_1": "Book a consultation", "link_1": "#book", "button_2": "Chat on WhatsApp", "button_2_whatsapp": true
+      }
+    },
+    "steps": {
+      "type": "bespoke-steps",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "title": "Consultation", "text": "Meet us at the Mumbai showroom or on a video call to talk through the occasion, silhouette and budget." } },
+        "s2": { "type": "step", "settings": { "title": "Design and fabric", "text": "Start from a collection piece or from scratch. We agree the design, fabric and embroidery with you before anything is cut." } },
+        "s3": { "type": "step", "settings": { "title": "Fittings", "text": "Your piece is made in our atelier, with fittings scheduled as it takes shape." } },
+        "s4": { "type": "step", "settings": { "title": "Delivery", "text": "Collect it from the showroom or have it shipped to you, wherever the celebration is." } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4"],
+      "settings": { "heading": "How bespoke works" }
+    },
+    "book": { "type": "booking-form", "settings": {} }
+  },
+  "order": ["intro", "steps", "book"]
+}

@@ -1,0 +1,118 @@
+{%- liquid
+  assign on_request = false
+  if product.tags contains 'price-on-request' or product.tags contains 'Price on request'
+    assign on_request = true
+  endif
+  assign current = product.selected_or_first_available_variant
+  assign size_option = product.options_with_values | where: 'name', 'Size' | first
+  if size_option == blank
+    assign size_option = product.options_with_values | first
+  endif
+  assign wa_text = 'Hello, I would like to know more about the ' | append: product.title | append: ' (' | append: shop.url | append: product.url | append: ')'
+-%}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{{ routes.root_url }}">Home</a> <span aria-hidden="true">/</span>
+  {%- if collection %} <a href="{{ collection.url }}">{{ collection.title }}</a> <span aria-hidden="true">/</span>{% endif %}
+  {{ product.title | escape }}
+</nav>
+<section class="product">
+  <div class="product__media">
+    {%- for media in product.media limit: 8 -%}
+      {% render 'media-slot', image: media.preview_image, label: product.title, ratio: '45', sizes: '(min-width: 860px) 30vw, 100vw', eager: forloop.first %}
+    {%- else -%}
+      {% render 'media-slot', label: 'Front view', ratio: '45' %}
+      {% render 'media-slot', label: 'Back view', ratio: '45' %}
+      {% render 'media-slot', label: 'Embroidery detail', ratio: '45' %}
+      {% render 'media-slot', label: 'In motion', ratio: '45' %}
+    {%- endfor -%}
+  </div>
+
+  <div class="product__info">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <span class="eyebrow" style="font-size: 11px">{% if on_request %}Couture · Made to measure{% else %}{{ product.type | default: 'Ready to wear' }} · Made to order{% endif %}</span>
+      <h1 class="product__title">{{ product.title | escape }}</h1>
+      {%- if on_request -%}
+        <p class="product__price">Price on request</p>
+      {%- else -%}
+        <p class="product__price">{{ current.price | money_without_trailing_zeros }}</p>
+        <p class="product__note">{{ section.settings.lead_time }}</p>
+      {%- endif -%}
+    </div>
+    {%- if product.description != blank -%}<div class="body-muted">{{ product.description }}</div>{%- endif -%}
+
+    {%- if on_request -%}
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <a class="btn btn--solid btn--block" href="{{ section.settings.appointment_link | default: '/pages/bespoke' }}">Book an appointment</a>
+        <a class="btn btn--block" href="{% render 'whatsapp-link', text: wa_text %}" target="_blank" rel="noopener">Ask about this piece on WhatsApp</a>
+      </div>
+    {%- else -%}
+      {%- form 'product', product, data-product-form: '', style: 'display:flex;flex-direction:column;gap:28px' -%}
+        <script type="application/json" data-variants>{{ product.variants | json }}</script>
+        <input type="hidden" name="id" value="{{ current.id }}">
+        {%- unless product.has_only_default_variant -%}
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <div class="option-label">
+              <span>{{ size_option.name }} · <span style="color: var(--muted)" data-size-line>{{ current.options[0] }}</span></span>
+              {%- if section.settings.size_guide != blank -%}<a href="{{ section.settings.size_guide }}">Size guide</a>{%- endif -%}
+            </div>
+            <fieldset class="swatches">
+              <legend class="visually-hidden">{{ size_option.name }}</legend>
+              {%- for value in size_option.values -%}
+                {%- unless value contains 'Custom' -%}
+                  <label class="swatch"><input type="radio" name="size-choice" value="{{ value | escape }}"{% if value == current.options[0] %} checked{% endif %}><span>{{ value }}</span></label>
+                {%- endunless -%}
+              {%- endfor -%}
+              {%- if section.settings.allow_custom -%}
+                <label class="swatch swatch--custom"><input type="radio" name="size-choice" value="__custom__"><span>Custom measurements</span></label>
+              {%- endif -%}
+            </fieldset>
+            <input type="hidden" name="properties[Measurements]" value="Custom – we will contact you on WhatsApp" data-custom-prop disabled>
+            <p class="custom-note" data-custom-note hidden>{{ section.settings.custom_note }}</p>
+          </div>
+        {%- endunless -%}
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <button type="submit" class="btn btn--solid btn--block" data-label="Add to bag"{% unless current.available %} disabled{% endunless %}>{% if current.available %}Add to bag{% else %}Sold out{% endif %}</button>
+          <a class="btn btn--block" href="{% render 'whatsapp-link', text: wa_text %}" target="_blank" rel="noopener">Ask about this piece on WhatsApp</a>
+        </div>
+      {%- endform -%}
+    {%- endif -%}
+
+    <div class="accordion">
+      {%- for block in section.blocks -%}
+        <details {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.title }}</summary>
+          <div class="rte">
+            {%- assign mf = block.settings.metafield_key -%}
+            {%- if mf != blank and product.metafields.custom[mf] != blank -%}
+              {{ product.metafields.custom[mf] | metafield_tag }}
+            {%- else -%}
+              {{ block.settings.content }}
+            {%- endif -%}
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "text", "id": "lead_time", "label": "Lead time note", "default": "Made to order · ships in [X] weeks" },
+    { "type": "checkbox", "id": "allow_custom", "label": "Offer custom measurements", "default": true },
+    { "type": "text", "id": "custom_note", "label": "Custom measurements note", "default": "After checkout, our team will message you on WhatsApp to take your measurements." },
+    { "type": "url", "id": "size_guide", "label": "Size guide link" },
+    { "type": "url", "id": "appointment_link", "label": "Appointment page (couture pieces)" }
+  ],
+  "blocks": [
+    {
+      "type": "tab", "name": "Collapsible tab",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Details and fabric" },
+        { "type": "richtext", "id": "content", "label": "Default text" },
+        { "type": "text", "id": "metafield_key", "label": "Product metafield key (custom.*)", "info": "If the product has this metafield, it replaces the default text. Example: fabric" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,67 @@
+<footer class="footer">
+  <div class="footer__cols">
+    <div class="footer__news">
+      <p class="wordmark">{{ shop.name }}</p>
+      {%- form 'customer', class: 'footer__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label for="NewsletterEmail">{{ section.settings.newsletter_text }}</label>
+        <div class="inline-field">
+          <input id="NewsletterEmail" type="email" name="contact[email]" placeholder="Email address" autocomplete="email" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        {%- if form.posted_successfully? -%}<p class="form-msg">Thank you for subscribing.</p>{%- endif -%}
+        {%- if form.errors -%}<p class="form-msg">{{ form.errors | default_errors }}</p>{%- endif -%}
+      {%- endform -%}
+    </div>
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'menu' -%}
+          <nav class="footer__col" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
+            <p class="footer__heading">{{ block.settings.heading }}</p>
+            {%- for link in block.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+          </nav>
+        {%- when 'text' -%}
+          <div class="footer__col footer__col--wide" {{ block.shopify_attributes }}>
+            <p class="footer__heading">{{ block.settings.heading }}</p>
+            <div>{{ block.settings.text }}</div>
+            {%- if block.settings.link_label != blank -%}<a href="{{ block.settings.link }}" style="color: var(--fg)">{{ block.settings.link_label }}</a>{%- endif -%}
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+  <div class="footer__bottom">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+    <div>
+      {%- if settings.instagram_url != blank -%}<a href="{{ settings.instagram_url }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
+      {%- for policy in shop.policies -%}{%- if policy != blank -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{%- endif -%}{%- endfor -%}
+      <span>India · INR ₹</span>
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "class": "footer-wrapper",
+  "settings": [
+    { "type": "text", "id": "newsletter_text", "label": "Newsletter text", "default": "Hear about new collections first." }
+  ],
+  "blocks": [
+    {
+      "type": "menu", "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "text", "name": "Text",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Visit" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Mumbai showroom<br>[SHOWROOM ADDRESS]</p>" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Book an appointment" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,16 @@
+<div class="page-head"><h1 class="h1">Collections</h1></div>
+<section style="padding: 0 var(--gutter) 160px">
+  <div class="tiles">
+    {%- for collection in collections -%}
+      {%- unless collection.handle == 'frontpage' -%}
+        <a href="{{ collection.url }}" class="tile reveal">
+          {% render 'media-slot', image: collection.featured_image, label: collection.title, ratio: '45' %}
+          <div class="tile__meta"><h2 class="tile__title">{{ collection.title | escape }}</h2><span class="tile__note">{{ collection.products_count }} pieces</span></div>
+        </a>
+      {%- endunless -%}
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Collections list", "settings": [] }
+{% endschema %}

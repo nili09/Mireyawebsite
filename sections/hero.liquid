@@ -1,0 +1,35 @@
+<section class="hero" style="min-height: {{ section.settings.height }}px">
+  {%- if section.settings.video != blank -%}
+    <div class="slot">{{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '2400x', style: 'width:100%;height:100%;object-fit:cover' }}</div>
+  {%- else -%}
+    {% render 'media-slot', image: section.settings.image, label: 'Campaign photo or film', top: true, sizes: '100vw', eager: true %}
+  {%- endif -%}
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="hero__content">
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h1 class="display">{{ section.settings.heading }}</h1>
+    {%- if section.settings.text != blank -%}<p class="lede">{{ section.settings.text }}</p>{%- endif -%}
+    <div class="btn-row">
+      {%- if section.settings.button_1 != blank -%}<a class="btn btn--solid" href="{{ section.settings.link_1 }}">{{ section.settings.button_1 }}</a>{%- endif -%}
+      {%- if section.settings.button_2 != blank -%}<a class="btn" href="{{ section.settings.link_2 }}">{{ section.settings.button_2 }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "video", "id": "video", "label": "Video (optional, plays muted on loop)" },
+    { "type": "range", "id": "height", "label": "Height", "min": 480, "max": 1000, "step": 20, "unit": "px", "default": 820 },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The new collection" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Sculpted by hand." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Gowns and occasion dresses in 3D florals, cutwork and beadwork, each made to order in Mumbai." },
+    { "type": "text", "id": "button_1", "label": "First button", "default": "Shop ready to wear" },
+    { "type": "url", "id": "link_1", "label": "First button link" },
+    { "type": "text", "id": "button_2", "label": "Second button", "default": "Book an appointment" },
+    { "type": "url", "id": "link_2", "label": "Second button link" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

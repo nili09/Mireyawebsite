@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "hero": { "type": "hero", "settings": { "link_1": "/collections/ready-to-wear", "link_2": "/pages/bespoke" } },
+    "intro": { "type": "intro-text", "settings": { "link": "/pages/bespoke" } },
+    "tiles": {
+      "type": "collection-tiles",
+      "blocks": {
+        "rtw": { "type": "tile", "settings": { "placeholder_label": "Ready to wear photo", "title": "Ready to wear", "note": "Priced, made in your size · Shop now", "link": "/collections/ready-to-wear" } },
+        "couture": { "type": "tile", "settings": { "placeholder_label": "Couture and bridal photo", "title": "Couture & Bridal", "note": "Made to measure · By appointment", "link": "/pages/bespoke" } }
+      },
+      "block_order": ["rtw", "couture"],
+      "settings": { "flush_top": true }
+    },
+    "new_in": { "type": "featured-collection", "settings": { "heading": "New in", "collection": "new-in", "limit": 4, "link_label": "View all pieces", "padding_bottom": 0 } },
+    "craft": {
+      "type": "image-with-text",
+      "blocks": {
+        "i1": { "type": "item", "settings": { "text": "3D floral appliqué" } },
+        "i2": { "type": "item", "settings": { "text": "Cutdana, sequin and bead embroidery" } },
+        "i3": { "type": "item", "settings": { "text": "Sculpted cutouts and metal florals" } }
+      },
+      "block_order": ["i1", "i2", "i3"],
+      "settings": {
+        "placeholder_label": "Embroidery close-up", "ratio": "11", "padding_top": 180,
+        "eyebrow": "The craft", "heading": "Every petal placed by hand",
+        "text": "<p>Each piece is cut, embroidered and finished in our Mumbai atelier. Florals are built up layer by layer, cutouts are shaped to the body, and every bead is set by hand.</p>"
+      }
+    },
+    "cta": { "type": "cta-banner", "settings": { "link_1": "/pages/bespoke" } }
+  },
+  "order": ["hero", "intro", "tiles", "new_in", "craft", "cta"]
+}

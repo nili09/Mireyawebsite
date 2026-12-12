@@ -1,0 +1,17 @@
+<div class="page-head"><p class="eyebrow">Journal</p><h1 class="h1">{{ blog.title | escape }}</h1></div>
+<section style="padding: 0 var(--gutter) 160px">
+  {%- paginate blog.articles by 12 -%}
+    <div class="grid">
+      {%- for article in blog.articles -%}
+        <a href="{{ article.url }}" class="card reveal">
+          {% render 'media-slot', image: article.image, label: 'Journal photo', ratio: '45' %}
+          <span class="card__price">{{ article.published_at | date: '%d %B %Y' }}</span>
+          <span class="card__title serif" style="font-size: 24px">{{ article.title | escape }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  {%- endpaginate -%}
+</section>
+{% schema %}
+{ "name": "Blog", "settings": [] }
+{% endschema %}

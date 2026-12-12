@@ -1,0 +1,24 @@
+<div class="page-head">
+  <h1 class="h1">Search</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+    <input type="hidden" name="type" value="product">
+    <label class="visually-hidden" for="SearchInput">Search</label>
+    <input id="SearchInput" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search the collection" autofocus>
+    <button type="submit" class="icon-btn" aria-label="Search">{% render 'icon', name: 'search' %}</button>
+  </form>
+</div>
+<section style="padding: 0 var(--gutter) 160px">
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      <p class="body-muted" style="margin-bottom: 40px">{{ search.results_count }} results for “{{ search.terms | escape }}”</p>
+      <div class="grid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}{% render 'product-card', product: item %}{%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endpaginate -%}
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Search results", "settings": [] }
+{% endschema %}

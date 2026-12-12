@@ -1,0 +1,19 @@
+{%- comment -%}
+  A picture slot. Shows the image when there is one, otherwise a labelled dark placeholder.
+  Accepts: image, label, ratio ('45', '34', '11' or blank), class, sizes, top (bool), eager (bool)
+{%- endcomment -%}
+<div class="slot{% if ratio != blank %} ratio-{{ ratio }}{% endif %}{% if top %} slot--top{% endif %}{% if class %} {{ class }}{% endif %}">
+  {%- if image != blank -%}
+    {%- liquid
+      assign sz = sizes | default: '(min-width: 860px) 50vw, 100vw'
+      if eager
+        assign loading = 'eager'
+      else
+        assign loading = 'lazy'
+      endif
+    -%}
+    {{ image | image_url: width: 2400 | image_tag: widths: '360, 540, 720, 960, 1200, 1600, 2000, 2400', sizes: sz, loading: loading, alt: image.alt | default: label }}
+  {%- else -%}
+    <span class="slot__label">{{ label }}</span>
+  {%- endif -%}
+</div>

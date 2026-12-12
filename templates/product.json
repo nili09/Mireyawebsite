@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "details": { "type": "tab", "settings": { "title": "Details and fabric", "metafield_key": "fabric", "content": "<p>[FABRIC] · [LINING] · [CLOSURE] · Hand embroidered in Mumbai. Colours may vary slightly from screen to garment.</p>" } },
+        "fit": { "type": "tab", "settings": { "title": "Size and fit", "metafield_key": "fit", "content": "<p>[FIT NOTES]. Between sizes or want a closer fit? Choose custom measurements.</p>" } },
+        "shipping": { "type": "tab", "settings": { "title": "Shipping and returns", "content": "<p>[SHIPPING POLICY]. [RETURNS POLICY FOR MADE-TO-ORDER PIECES].</p>" } },
+        "care": { "type": "tab", "settings": { "title": "Care", "metafield_key": "care", "content": "<p>[CARE INSTRUCTIONS].</p>" } }
+      },
+      "block_order": ["details", "fit", "shipping", "care"],
+      "settings": { "appointment_link": "/pages/bespoke" }
+    },
+    "related": { "type": "related-products", "settings": { "heading": "You may also like" } }
+  },
+  "order": ["main", "related"]
+}

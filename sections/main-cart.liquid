@@ -1,0 +1,43 @@
+<div class="page-head"><h1 class="h1">Your bag</h1></div>
+<section class="cart">
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      <table class="cart-table">
+        <thead><tr><th>Piece</th><th>Quantity</th><th style="text-align:right">Total</th></tr></thead>
+        <tbody>
+          {%- for item in cart.items -%}
+            <tr>
+              <td>
+                <div class="cart-item">
+                  <a href="{{ item.url }}">{% render 'media-slot', image: item.image, label: '', ratio: '34', sizes: '96px' %}</a>
+                  <div>
+                    <a href="{{ item.url }}" style="color: var(--fg)">{{ item.product.title | escape }}</a>
+                    {%- unless item.product.has_only_default_variant -%}<div class="cart-item__props">{{ item.variant.title }}</div>{%- endunless -%}
+                    {%- for p in item.properties -%}{%- if p.last != blank -%}<div class="cart-item__props">{{ p.first }}: {{ p.last }}</div>{%- endif -%}{%- endfor -%}
+                    <div class="cart-item__props">{{ item.final_price | money_without_trailing_zeros }}</div>
+                    <a href="{{ item.url_to_remove }}" class="cart-item__props" style="display:inline-block;margin-top:10px">Remove</a>
+                  </div>
+                </div>
+              </td>
+              <td><label class="visually-hidden" for="qty-{{ forloop.index }}">Quantity</label><input class="qty" id="qty-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0"></td>
+              <td style="text-align:right">{{ item.final_line_price | money_without_trailing_zeros }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      <div class="cart-foot">
+        <div class="field cart-note"><label for="CartNote">Note for the atelier</label><textarea id="CartNote" name="note">{{ cart.note }}</textarea></div>
+        <p class="product__price">Subtotal {{ cart.total_price | money_without_trailing_zeros }}</p>
+        <p class="product__note">Shipping and taxes are worked out at checkout.</p>
+        <button type="submit" name="update" class="btn">Update bag</button>
+        <button type="submit" name="checkout" class="btn btn--solid">Checkout</button>
+      </div>
+    </form>
+  {%- else -%}
+    <p class="body-muted" style="margin-bottom: 32px">Your bag is empty.</p>
+    <a class="btn" href="{{ routes.all_products_collection_url }}">Continue shopping</a>
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

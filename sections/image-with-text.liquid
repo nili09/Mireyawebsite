@@ -1,0 +1,56 @@
+<section class="section{% if section.settings.ruled %} section--ruled{% endif %}" style="padding-top: {{ section.settings.padding_top }}px">
+  <div class="feature{% if section.settings.image_right %} feature--reverse{% endif %}">
+    {% render 'media-slot', image: section.settings.image, label: section.settings.placeholder_label, ratio: section.settings.ratio %}
+    <div class="feature__text reveal">
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      {%- if section.settings.as_page_title -%}
+        <h1 class="display" style="font-size: clamp(52px, 6vw, 92px)">{{ section.settings.heading }}</h1>
+      {%- else -%}
+        <h2 class="h1">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="body-muted">{{ section.settings.text }}</div>{%- endif -%}
+      {%- assign items = section.blocks | where: 'type', 'item' -%}
+      {%- if items.size > 0 -%}
+        <ul class="ruled-list">{%- for block in items -%}<li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>{%- endfor -%}</ul>
+      {%- endif -%}
+      {%- if section.settings.button_1 != blank or section.settings.button_2 != blank -%}
+        <div class="btn-row">
+          {%- if section.settings.button_1 != blank -%}<a class="btn btn--solid" href="{{ section.settings.link_1 }}">{{ section.settings.button_1 }}</a>{%- endif -%}
+          {%- if section.settings.button_2 != blank -%}
+            {%- if section.settings.button_2_whatsapp -%}
+              <a class="btn" href="{% render 'whatsapp-link', text: 'Hello, I would like to book a consultation.' %}" target="_blank" rel="noopener">{{ section.settings.button_2 }}</a>
+            {%- else -%}
+              <a class="btn" href="{{ section.settings.link_2 }}">{{ section.settings.button_2 }}</a>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "placeholder_label", "label": "Placeholder label", "default": "Embroidery close-up" },
+    { "type": "select", "id": "ratio", "label": "Image shape", "default": "11", "options": [{ "value": "11", "label": "Square" }, { "value": "45", "label": "Portrait" }] },
+    { "type": "checkbox", "id": "image_right", "label": "Image on the right", "default": false },
+    { "type": "checkbox", "id": "as_page_title", "label": "Use as page title (large heading)", "default": false },
+    { "type": "checkbox", "id": "ruled", "label": "Divider line above", "default": false },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 200, "step": 20, "unit": "px", "default": 180 },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The craft" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Every petal placed by hand" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Each piece is cut, embroidered and finished in our Mumbai atelier.</p>" },
+    { "type": "text", "id": "button_1", "label": "First button" },
+    { "type": "url", "id": "link_1", "label": "First button link" },
+    { "type": "text", "id": "button_2", "label": "Second button" },
+    { "type": "url", "id": "link_2", "label": "Second button link" },
+    { "type": "checkbox", "id": "button_2_whatsapp", "label": "Second button opens WhatsApp", "default": false }
+  ],
+  "blocks": [
+    { "type": "item", "name": "List item", "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "3D floral appliqué" }] }
+  ],
+  "presets": [{ "name": "Image with text" }]
+}
+{% endschema %}
