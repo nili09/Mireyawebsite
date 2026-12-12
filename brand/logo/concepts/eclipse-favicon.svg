@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="#010101"/><g transform="translate(100,100) scale(1.0) translate(-100,-100)"><circle cx="100" cy="100" r="78" fill="#C9A96E"/>
+<clipPath id="ec-eclipse"><circle cx="100" cy="100" r="78"/></clipPath>
+<g clip-path="url(#ec-eclipse)"><g transform="translate(104,106) scale(0.86) translate(-120,-100)"><path d="M47,62 L60,50 C64,44 74,42 79,49 C84,58 80,70 76,82 C70,100 76,116 98,121 C120,111 150,104 177,108 C171,114 166,117 162,119 C174,120 184,118 192,113 C184,136 154,150 120,150 C92,150 66,144 62,130 C58,118 58,100 63,86 C67,74 71,66 70,59 C67,56 59,58 51,63 Z" fill="#010101"/></g></g>
+</g></svg>
