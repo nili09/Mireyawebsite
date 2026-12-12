@@ -8,7 +8,7 @@
         "as_page_title": true,
         "text": "<p>Body measurements in inches. Placeholder chart: replace with the atelier's own.</p>",
         "padding_top": 120,
-        "padding_bottom": 56
+        "padding_bottom": 60
       }
     },
     "chart": {
