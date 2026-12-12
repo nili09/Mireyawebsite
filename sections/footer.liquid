@@ -1,7 +1,7 @@
 <footer class="footer">
   <div class="footer__cols">
     <div class="footer__news">
-      <p class="wordmark">{%- if settings.logo_light != blank -%}{{ settings.logo_light | image_url: width: 600 | image_tag: alt: shop.name, style: 'max-height: 40px' }}{%- elsif settings.logo != blank -%}{{ settings.logo | image_url: width: 600 | image_tag: alt: shop.name, style: 'max-height: 40px' }}{%- else -%}{{ shop.name }}{%- endif -%}</p>
+      <p class="wordmark">{%- if settings.logo_light != blank -%}{{ settings.logo_light | image_url: width: 600 | image_tag: alt: shop.name, style: 'max-height: 40px' }}{%- elsif settings.logo != blank -%}{{ settings.logo | image_url: width: 600 | image_tag: alt: shop.name, style: 'max-height: 40px' }}{%- else -%}{{ settings.brand_name | default: shop.name }}{%- endif -%}</p>
       {%- form 'customer', class: 'footer__form' -%}
         <input type="hidden" name="contact[tags]" value="newsletter">
         <label for="NewsletterEmail">{{ section.settings.newsletter_text }}</label>
@@ -30,7 +30,7 @@
     {%- endfor -%}
   </div>
   <div class="footer__bottom">
-    <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ settings.brand_name | default: shop.name }}</span>
     <div>
       {%- if settings.instagram_url != blank -%}<a href="{{ settings.instagram_url }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
       {%- for policy in shop.policies -%}{%- if policy != blank -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{%- endif -%}{%- endfor -%}

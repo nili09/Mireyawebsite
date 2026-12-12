@@ -34,7 +34,7 @@
       {%- if on_request -%}
         <p class="product__price">Price on request</p>
       {%- else -%}
-        <p class="product__price">{{ current.price | money_without_trailing_zeros }}</p>
+        <p class="product__price">{{ current.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</p>
         <p class="product__note">{{ section.settings.lead_time }}</p>
       {%- endif -%}
     </div>

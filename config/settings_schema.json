@@ -15,6 +15,13 @@
         "content": "Logo"
       },
       {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Wordmark text",
+        "default": "Mireya Sanya",
+        "info": "Shown when no logo is uploaded"
+      },
+      {
         "type": "image_picker",
         "id": "logo",
         "label": "Logo",

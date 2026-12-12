@@ -10,7 +10,7 @@
       {%- if settings.logo != blank -%}
         {{ settings.logo | image_url: width: 600 | image_tag: alt: shop.name, widths: '200, 400, 600', style: 'max-height: var(--logo-h)' }}
       {%- else -%}
-        {{ shop.name }}
+        {{ settings.brand_name | default: shop.name }}
       {%- endif -%}
     </a>
     <div class="header__icons">

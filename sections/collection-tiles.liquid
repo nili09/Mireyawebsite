@@ -2,7 +2,7 @@
   <div class="tiles">
     {%- for block in section.blocks -%}
       <a href="{{ block.settings.link | default: '#' }}" class="tile reveal" {{ block.shopify_attributes }}>
-        {% render 'media-slot', image: block.settings.image, url: block.settings.image_url, label: block.settings.placeholder_label, ratio: '45', position: 'object-position: 50% 25%' %}
+        {% render 'media-slot', image: block.settings.image, url: block.settings.image_url, label: block.settings.placeholder_label, ratio: '45', position: 'object-position: 50% 8%' %}
         <div class="tile__meta">
           <h2 class="tile__title">{{ block.settings.title }}</h2>
           <span class="tile__note">{{ block.settings.note }}</span>
